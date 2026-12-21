@@ -1,0 +1,34 @@
+CS344L AI Lab 15 - Machine Learning II
+Roll No: 242816
+
+Task 1: Regression on diabetes.csv
+Baseline (always predict the train mean): RMSE 70.46, MAE 58.31, R2 -0.000.
+Normal equation fitted with numpy only: RMSE 56.39, MAE 45.12, R2 0.359.
+LinearRegression gave the same RMSE, MAE and R2. The largest weight
+difference between my normal-equation weights and sklearn was 0.0000000001,
+so the hand-written fit and the library agree.
+After adding 30 noise columns, OLS train R2 rose to 0.583 but test R2 fell
+to 0.350. RidgeCV chose alpha 50.12 and reached test R2 0.375, better than
+both noisy OLS and the clean model, because ridge shrinks the noise-column
+coefficients instead of memorising them.
+
+Task 2: Decision tree on cancer.csv
+Root gini was 0.468. My own gini() search on worst radius found the best
+first split at <= 16.76, reducing weighted gini to 0.151 (282 rows left,
+144 right). sklearn's depth-1 tree chose a different feature, mean concave
+points <= 0.05, because it searches every feature, not only one.
+Cross-validation on the training rows chose max_depth 6 (CV accuracy 0.927).
+Tested once, the tree scored 0.944. The random forest scored CV 0.953 and
+test 0.958, so averaging 200 trees was steadier than one tree.
+
+Task 3: Naive Bayes and k-means
+Hand-written Gaussian Naive Bayes on iris scored 0.978, exactly matching
+GaussianNB, with the same 45 of 45 test predictions.
+Naive Bayes is called naive because it assumes every feature is independent
+given the class. Real features are correlated, so the model can be
+over-confident even when its predicted class is right.
+My own k-means on scaled wine with 20 random starts reached best inertia
+1277.93, the same as sklearn KMeans, but the worst start ended at 1583.41.
+Only 5 of 20 starts reached the best inertia, which shows k-means finds a
+local minimum and the starting centres matter. The best clusters had sizes
+62, 65 and 51, with adjusted Rand index 0.897 against the true classes.
